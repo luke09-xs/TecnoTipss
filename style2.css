@@ -1,0 +1,178 @@
+
+*ellipse {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  
+   
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /*baja el cuadro de inicio de seccion*/
+    overflow: hidden; /* Evita barras de scroll por la animación */
+    place-items: center;
+    
+   
+
+   
+    /* El degradado difuminado y animado */
+    background: linear-gradient(-45deg, #a205e0, #e243f7, #a855f7, #d8d8d8);
+    background-size: 400% 400%;
+    animation: gradientAnimation 15s ease infinite;
+}
+
+/* Animación para el fondo */
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- CONTENEDOR PRINCIPAL DEL FORMULARIO --- */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px;
+}
+
+/* --- FORMULARIO CON EFECTO VIDRIO (GLASSMORPHISM) --- */
+.login-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1); /* Transparencia clave */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(12px); /* El efecto de desenfoque */
+    -webkit-backdrop-filter: blur(12px);
+    text-align: center;
+    color: rgb(0, 0, 0);
+}
+
+.login-form h2 {
+    margin-bottom: 10px;
+    font-weight: 600;
+    font-size: 3rem; /*agrandar letras*/
+}
+
+.login-form p {
+    margin-bottom: 30px;
+    font-weight: 300;
+    color: rgb(0, 0, 0);
+}
+
+/* --- GRUPOS DE INPUTS Y LABELS FLOTANTES --- */
+.input-group {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+    color: rgb(0, 0, 0);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.input-group label {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    color: rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+/* Animación para el label cuando las letras suben está enfocado o lleno */
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -15px;
+    left: 0;
+    font-size: 0.8rem;
+    color: #000000;
+}
+
+.input-group input:focus {
+    border-bottom-color: #000000;
+}
+
+/* --- BOTÓN DE INGRESO --- */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+    color: rgb(0, 0, 0);
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* --- ENLACES ADICIONALES --- */
+.extra-links {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.extra-links a {
+    color: rgba(0, 0, 0, 0.8);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.extra-links a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+
+
+
+/* Estilo para el botón de regresar */
+.btn-regresar {
+    position: absolute; /* Lo saca del flujo normal para poder posicionarlo */
+    top: 20px;
+    left: 20px;
+    padding: 10px 20px;
+    background-color: #c505ff;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none; /* Quita el subrayado del enlace */
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    font-weight: 500;
+    transition: transform 0.2s ease;
+}
+
+
+
+
+.btn-regresar:hover {
+    transform: scale(1.05); /* Efecto de crecimiento al pasar el mouse */
+    background-color: #ffffff;
+}
+
+
+
+

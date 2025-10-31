@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyecto SENA | Mantenimiento de Hardware Cyberpunk</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --dark-bg: #0a0a1a;
+      --primary-glow: #9400d3;
+      --secondary-glow: #00f5ff;
+      --text-color: #e0e0e0;
+      --card-bg: rgba(20, 20, 40, 0.4);
+      --border-color: rgba(148, 0, 211, 0.3);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Rajdhani', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--text-color);
+      font-family: var(--font-body);
+      background-image:
+        linear-gradient(rgba(10,10,26,0.95), rgba(10,10,26,0.95)),
+        url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+      overflow-x: hidden;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      background: transparent;
+      color: var(--secondary-glow);
+      border: 2px solid var(--secondary-glow);
+      font-family: var(--font-title);
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px var(--secondary-glow), inset 0 0 5px var(--secondary-glow);
+      z-index: 200;
+    }
+
+    .back-btn:hover {
+      background: var(--secondary-glow);
+      color: #0a0a1a;
+      box-shadow: 0 0 20px var(--secondary-glow), 0 0 40px var(--secondary-glow);
+      transform: scale(1.05);
+    }
+
+    header {
+      padding: 2rem 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 26, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .main-title {
+      font-family: var(--font-title);
+      font-size: 2rem;
+      color: #fff;
+      text-shadow:
+        0 0 5px var(--primary-glow),
+        0 0 10px var(--primary-glow),
+        0 0 20px var(--primary-glow);
+    }
+
+    main { padding: 120px 5% 2rem; }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 2.3rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title span {
+      color: var(--secondary-glow);
+      text-shadow: 0 0 10px var(--secondary-glow);
+      margin-right: 1rem;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 15px;
+      padding: 1.5rem;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(148, 0, 211, 0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 0 25px var(--primary-glow);
+    }
+
+    .card h3 {
+      font-family: var(--font-title);
+      color: #fff;
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+      text-shadow: 0 0 5px var(--secondary-glow);
+    }
+
+    .card-content {
+      display: none;
+      margin-top: 1rem;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .card-content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 0.8rem;
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .card.active .card-content {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-color);
+      font-family: var(--font-body);
+      color: rgba(224, 224, 224, 0.5);
+    }
+
+    /* Media query opcional para pantallas muy pequeñas */
+    @media (max-width: 380px) {
+      .main-title { font-size: 1.4rem; }
+      .section-title { font-size: 1.6rem; }
+      .card { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="back-btn" onclick="window.history.back()">⟵ Regresar</button>
+
+  <header>
+    <h1 class="main-title">Proyecto SENA_ Mantenimiento de Hardware</h1>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 00: Normas de seguridad -->
+    <section id="normas-seguridad">
+      <h2 class="section-title"><span>00</span>Normas de seguridad que debes seguir</h2>
+
+      <div class="cards-container">
+        <div class="card">
+          <h3>Norma 1: Trabajo con ESD</h3>
+          <div class="card-content">
+            <p>Usar manilla, tobillera o tapete antiestático para evitar descargas eléctricas que dañen los equipos.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 44.png" alt="ESD" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 2: No llevar elementos metálicos</h3>
+          <div class="card-content">
+            <p>Evitar joyas o accesorios metálicos para prevenir cortos o accidentes eléctricos.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 45.png" alt="Metales" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 3: No usar herramientas magnetizadas</h3>
+          <div class="card-content">
+            <p>No emplear desatornilladores o imanes cerca de componentes electrónicos.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 46.png" alt="Magnético" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 4: Orden del puesto de trabajo</h3>
+          <div class="card-content">
+            <p>Mantener el área limpia y organizada para facilitar el trabajo y evitar errores.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 47.png" alt="Orden" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 5: Usar la herramienta adecuada</h3>
+          <div class="card-content">
+            <p>Emplear siempre la herramienta correcta y en buen estado para no dañar piezas.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 48.png" alt="Herramientas" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 6: Observar los símbolos</h3>
+          <div class="card-content">
+            <p>Respetar las señales de advertencia y etiquetas de precaución en los equipos.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 49.png" alt="Símbolos" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 7: Sellos de seguridad</h3>
+          <div class="card-content">
+            <p>No romper ni alterar los sellos de garantía o seguridad de los equipos.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 50.png" alt="Sellos" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Norma 8: Transportar adecuadamente los equipos</h3>
+          <div class="card-content">
+            <p>Moverlos con cuidado, sin golpear ni desconectar mal los cables, y asegurarse de tener el perfil técnico adecuado para el trabajo.</p>
+            <div style="text-align: center; margin: 15px 0;">
+              <img src="image copy 51.png" alt="Transporte" style="width: 250px; border-radius: 10px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECCIÓN 01: Pasos del mantenimiento -->
+    <section id="mantenimiento-hardware">
+      <h2 class="section-title"><span>01</span>Pasos del Mantenimiento de Hardware</h2>
+
+      <div class="cards-container">
+        <div class="card">
+          <h3>1️⃣ Preparación del área y desconexión eléctrica</h3>
+          <div class="card-content">
+            <p>Desconecta el equipo de la corriente, descarga la electricidad estática y organiza las herramientas.</p>
+            <img src="" alt="Imagen paso 1 - Preparación">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>2️⃣ Apertura del gabinete o carcasa</h3>
+          <div class="card-content">
+            <p>Retira los tornillos del panel lateral y abre con cuidado la torre o carcasa portátil.</p>
+            <img src="" alt="Imagen paso 2 - Apertura del gabinete">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>3️⃣ Limpieza interna del polvo y suciedad</h3>
+          <div class="card-content">
+            <p>Utiliza aire comprimido y una brocha suave para eliminar el polvo acumulado sin tocar los circuitos.</p>
+            <img src="" alt="Imagen paso 3 - Limpieza interna">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>4️⃣ Limpieza de ventiladores y disipadores</h3>
+          <div class="card-content">
+            <p>Sostén las aspas del ventilador mientras limpias con aire o brocha para evitar daños.</p>
+            <img src="" alt="Imagen paso 4 - Limpieza ventiladores">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>5️⃣ Cambio o aplicación de pasta térmica</h3>
+          <div class="card-content">
+            <p>Retira la pasta vieja con alcohol isopropílico y aplica una capa nueva sobre el procesador.</p>
+            <img src="" alt="Imagen paso 5 - Pasta térmica">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>6️⃣ Verificación de memorias RAM</h3>
+          <div class="card-content">
+            <p>Extrae las memorias, limpia los contactos con cuidado y vuelve a insertarlas firmemente.</p>
+            <img src="" alt="Imagen paso 6 - Memorias RAM">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>7️⃣ Revisión de disco duro o SSD</h3>
+          <div class="card-content">
+            <p>Comprueba que estén bien conectados y que no haya sectores defectuosos mediante software luego.</p>
+            <img src="" alt="Imagen paso 7 - Disco duro">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>8️⃣ Inspección de la fuente de poder</h3>
+          <div class="card-content">
+            <p>Revisa cables, ventilador y ausencia de olores o sonidos extraños en la PSU.</p>
+            <img src="" alt="Imagen paso 8 - Fuente de poder">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>9️⃣ Comprobación de cables y conectores internos</h3>
+          <div class="card-content">
+            <p>Asegúrate de que todos los conectores SATA, PCIe y alimentación estén bien ajustados.</p>
+            <img src="" alt="Imagen paso 9 - Cables internos">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔟 Revisión de la tarjeta madre (Motherboard)</h3>
+          <div class="card-content">
+            <p>Verifica que no haya condensadores hinchados ni signos de quemadura o corrosión.</p>
+            <img src="" alt="Imagen paso 10 - Motherboard">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>11️⃣ Verificación de la tarjeta gráfica (GPU)</h3>
+          <div class="card-content">
+            <p>Retira la GPU, limpia sus ventiladores y conéctala nuevamente asegurando el clic del slot PCIe.</p>
+            <img src="" alt="Imagen paso 11 - Tarjeta gráfica">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>12️⃣ Limpieza y ajuste de puertos y ranuras</h3>
+          <div class="card-content">
+            <p>Usa aire comprimido para limpiar puertos USB, HDMI y ranuras PCI sin introducir objetos.</p>
+            <img src="" alt="Imagen paso 12 - Puertos y ranuras">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>13️⃣ Revisión del sistema de refrigeración</h3>
+          <div class="card-content">
+            <p>Verifica el flujo de aire dentro del gabinete y el funcionamiento de todos los ventiladores.</p>
+            <img src="" alt="Imagen paso 13 - Sistema de refrigeración">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>14️⃣ Montaje y cierre del gabinete</h3>
+          <div class="card-content">
+            <p>Coloca todos los componentes correctamente y cierra la carcasa asegurando los tornillos.</p>
+            <img src="" alt="Imagen paso 14 - Montaje final">
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>15️⃣ Prueba final de encendido y monitoreo</h3>
+          <div class="card-content">
+            <p>Enciende el equipo, revisa temperaturas y asegúrate de que el sistema arranque correctamente.</p>
+            <img src="" alt="Imagen paso 15 - Prueba final">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>⚙️ Proyecto SENA | Mantenimiento de Computadores - Nivel Hardware | Estilo Cyberpunk 💜</p>
+  </footer>
+
+  <script>
+    // Efecto escribir título
+    document.addEventListener('DOMContentLoaded', () => {
+      const title = document.querySelector('.main-title');
+      const text = title.textContent;
+      title.textContent = '';
+      let i = 0;
+      function typeWriter() {
+        if (i < text.length) {
+          title.textContent += text.charAt(i);
+          i++;
+          setTimeout(typeWriter, 80);
+        }
+      }
+      typeWriter();
+    });
+
+    // Mostrar/ocultar contenido de cada tarjeta
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Interactiva de Redes</title>
+    
+    <link rel="stylesheet" href="redes.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+   
+         <header class="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">TECNOTIPS.</a>
+
+        <h1 class="animated-gradient">Guía Completa de Redes</h1>
+        <p id="typing-subtitle"></p>
+    </header>
+
+    <nav id="navbar">
+        <ul>
+            <li><a href="#fundamentos">Fundamentos</a></li>
+            <li><a href="#topologias">Topologías</a></li>
+            <li><a href="#dispositivos">Dispositivos</a></li>
+            <li><a href="#tipos">Tipos</a></li>
+            <li><a href="#protocolos">Protocolos</a></li>
+            <li><a href="#seguridad">Seguridad</a></li>
+            <li><a href="#tecnologias">Tecnologías</a></li>
+            <li><a href="#admin">Administración</a></li>
+            <li><a href="#aplicaciones">Aplicaciones</a></li>
+            <li><a href="#emergentes">Emergentes</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        
+        <section id="fundamentos" class="hidden">
+            <h2><span class="icon">🔌</span><span class="text">1. Fundamentos</span></h2>
+            <dl>
+                <dt>Red</dt>
+                <dd>Conjunto de dispositivos interconectados que comparten recursos e información.</dd>
+                </dl>
+            <div class="fun-fact">
+                <p><strong>Dato Curioso:</strong> La primera red de computadoras, ARPANET, envió su primer mensaje en 1969. El mensaje era "LOGIN", pero el sistema colapsó después de enviar solo las dos primeras letras: "LO".</p>
+            </div>
+        </section>
+
+        <section id="topologias" class="hidden">
+            <h2><span class="icon">🕸️</span><span class="text">2. Topologías de Red</span></h2>
+            <p class="section-intro">La topología define la estructura física o lógica de una red: cómo están dispuestos los dispositivos y cómo se conectan entre sí.</p>
+            <dl>
+                <dt>Topología de Bus</dt>
+                <dd>Todos los dispositivos se conectan a un único cable central (el "bus"). Simple y barato, pero si el cable principal falla, toda la red se cae.</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 23.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Topología de Anillo</dt>
+                <dd>Cada dispositivo se conecta exactamente a otros dos, formando un anillo. Los datos viajan en una dirección. Un fallo en un nodo puede interrumpir todo el anillo.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 24.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Topología de Estrella</dt>
+                <dd>Todos los dispositivos se conectan a un punto central (como un switch o hub). Es la más común en redes LAN modernas. Si un cable falla, solo afecta a un dispositivo.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 25.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Topología de Malla (Mesh)</dt>
+                <dd>Cada dispositivo está conectado a muchos otros (malla parcial) o a todos (malla completa). Es la más robusta y redundante, pero también la más costosa y compleja.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 26.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Topología de Árbol (Jerárquica)</dt>
+                <dd>Combina la topología de estrella con una de bus. Varios grupos en estrella se conectan a un bus principal. Es escalable y fácil de gestionar.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 27.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Topología Híbrida</dt>
+                <dd>Es la combinación de dos o más topologías diferentes (ej. una red de estrella-anillo) para adaptarse a necesidades específicas.</dd>
+            <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 28.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+            </dl>
+        </section>
+
+        <section id="dispositivos" class="hidden">
+            <h2><span class="icon">💻</span><span class="text">3. Dispositivos de Red</span></h2>
+            <p class="section-intro">Estos son los componentes físicos (hardware) que conectan dispositivos y gestionan el tráfico en una red.</p>
+            <dl>
+                <dt>NIC (Tarjeta de Red)</dt>
+                <dd>Permite que un dispositivo (PC, impresora) se conecte a la red, ya sea por cable (Ethernet) o de forma inalámbrica (Wi-Fi).</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 29.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Repetidor (Repeater)</dt>
+                <dd>Capa 1 (Física). Recibe una señal, la limpia, la amplifica y la retransmite para extender la cobertura de la red. No es "inteligente".</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 30.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Hub (Concentrador)</dt>
+                <dd>Capa 1 (Física). Un repetidor con múltiples puertos. Todo lo que entra por un puerto, se retransmite por *todos* los demás, generando mucho tráfico y colisiones.</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 31.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Bridge (Puente)</dt>
+                <dd>Capa 2 (Enlace). Conecta dos segmentos de red (ej. dos LANs) y filtra el tráfico basándose en direcciones MAC. Reduce colisiones.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 32.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Switch (Conmutador)</dt>
+                <dd>Capa 2 (Enlace). Un "bridge inteligente" con muchos puertos. Aprende qué dispositivo está en qué puerto (usando direcciones MAC) y envía los datos *solo* al puerto de destino.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 33.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Router (Enrutador)</dt>
+                <dd>Capa 3 (Red). El "director de tráfico". Conecta redes diferentes (ej. tu casa con Internet) y decide la *mejor ruta* para enviar paquetes usando direcciones IP.</dd>
+              <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 34.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>  
+                <dt>Access Point (AP)</dt>
+                <dd>Permite a los dispositivos inalámbricos (Wi-Fi) conectarse a una red cableada. Actúa como un "bridge" entre el mundo inalámbrico y el cableado.</dd>
+                <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 35.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Gateway (Puerta de Enlace)</dt>
+                <dd>Dispositivo que traduce entre dos redes que usan protocolos completamente diferentes. Tu router de casa actúa como el gateway a Internet.</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 36.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+                <dt>Firewall</dt>
+                <dd>Dispositivo de seguridad (hardware o software) que monitorea y filtra el tráfico de red, bloqueando conexiones no autorizadas según un conjunto de reglas.</dd>
+            <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 37.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+            </dl>
+        </section>
+        
+        <section id="tipos" class="hidden">
+            <h2><span class="icon">🌍</span><span class="text">4. Tipos de Redes</span></h2>
+            <dl>
+                <dt>LAN / MAN / WAN</dt>
+                <dd>Redes que cubren desde una habitación (LAN) hasta el mundo entero (WAN).</dd>
+               <dt>Lan</dt>
+               <dd> red local que conecta computadoras cercanas, como en una casa o escuela.</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 38.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+               <dt>Man</dt>
+               <dd>red metropolitana que cubre una ciudad o zona grande.</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 39.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+               <dt>Wan</dt>
+               <dd>red amplia que conecta países o continentes (ejemplo: Internet).</dd>
+               <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 40.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+               <dt>Inalámbricas</dt>
+                <dd>Wi-Fi, Bluetooth, NFC ¡La magia de la comunicación sin cables!</dd>
+            <dt>wifi </dt>
+            <dd>conexión inalámbrica que permite acceder a Internet o redes locales sin usar cables.</dd>
+           <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 41.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+            <dt>Bluetooth</dt>
+            <dd> conexión inalámbrica de corto alcance entre dispositivos (como audífonos o celulares).
+</dd>
+           <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 42.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+<dt>NFC</dt>
+            <dd>tecnología que permite comunicación muy cercana, usada para pagos o pasar datos con solo acercar dos dispositivos.</dd>
+            </dl>
+            <div style="text-align: center; margin: 15px 0;">
+    <img src="image copy 43.png" alt="Descripción de la imagen" style="width: 250px; border-radius: 10px;">
+</div>
+        </section>
+
+        <section id="protocolos" class="hidden">
+            <h2><span class="icon">📜</span><span class="text">5. Protocolos y Servicios</span></h2>
+            <dl>
+                <dt>TCP/IP</dt>
+                <dd>El dúo dinámico que hace posible Internet. TCP asegura que los datos lleguen, IP les dice a dónde ir.</dd>
+                <dt>DNS (Domain Name System)</dt>
+                <dd>La "agenda de contactos" de Internet. Traduce google.com a una dirección IP que las máquinas entienden.</dd>
+            </dl>
+            <div class="fun-fact">
+                <p><strong>¿Sabías que...?</strong> El protocolo HTTP que usas para navegar significa "Protocolo de Transferencia de Hipertexto". La 'S' en HTTPS significa "Seguro", y es lo que protege tus datos en línea.</p>
+            </div>
+        </section>
+
+        <section id="seguridad" class="hidden">
+            <h2><span class="icon">🛡️</span><span class="text">6. Seguridad en Redes</span></h2>
+            <dl>
+                <dt>Firewalls</dt>
+                <dd>El portero de tu red. Decide qué tráfico puede entrar y cuál no. (Ver también en Dispositivos).</dd>
+                <dt>Ataques Comunes</dt>
+                <dd>Phishing, DDoS, Man-in-the-Middle... ¡Los villanos del mundo digital!</dd>
+            </dl>
+        </section>
+
+        <section id="tecnologias" class="hidden">
+<h2><span class="icon">🚀</span><span class="text">7. Tecnologías Modernas</span></h2>
+            <dl>
+                <dt>IoT (Internet of Things)</dt>
+                <dd>Desde tu reloj hasta tu nevera, ¡todo conectado a Internet!</dd>
+                <dt>5G/6G</dt>
+                <dd>Las superautopistas móviles del presente y futuro, con velocidades de vértigo.</dd>
+            </dl>
+        </section>
+
+        <section id="admin" class="hidden">
+            <h2><span class="icon">⚙️</span><span class="text">8. Administración y Monitoreo</span></h2>
+            <dl>
+                <dt>Direccionamiento IP</dt>
+                <dd>La "cédula de identidad" de cada dispositivo en una red (IPv4, IPv6).</dd>
+                <dt>Wireshark</dt>
+                <dd>Una herramienta para "espiar" el tráfico de tu red y ver qué datos se mueven.</dd>
+            </dl>
+        </section>
+
+        <section id="aplicaciones" class="hidden">
+            <h2><span class="icon">📱</span><span class="text">9. Aplicaciones y Usos</span></h2>
+            <dl>
+                <dt>Redes sociales</dt>
+                <dd>Plataformas que han redefinido la comunicación global (Instagram,WhatsApp TikTok).</dd>
+                <dt>Redes neuronales artificiales</dt>
+                <dd>Algoritmos de IA que imitan el cerebro para aprender y tomar decisiones.</dd>
+            </dl>
+        </section>
+
+        <section id="emergentes" class="hidden">
+            <h2><span class="icon">💡</span><span class="text">10. Redes Emergentes</span></h2>
+            <dl>
+                <dt>Redes cuánticas</dt>
+                <dd>Usan la física cuántica para crear comunicaciones teóricamente inexpugnables.</dd>
+                <dt>VANETs (Vehicular Networks)</dt>
+                <dd>Permiten que los coches "hablen" entre sí para evitar accidentes y optimizar el tráfico.</dd>
+            </dl>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 | Proyecto Educativo Sena</p>
+    </footer>
+
+    <button id="backToTopBtn" title="Volver arriba">▲</button>
+    
+    <script src="redes.js"></script>
+</body>
+</html>

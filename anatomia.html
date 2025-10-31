@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto SENA | Anatomía de un Computador Cyberpunk</title>
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-bg: #0a0a1a;
+            --primary-glow: #9400d3;
+            --secondary-glow: #00f5ff;
+            --text-color: #e0e0e0;
+            --card-bg: rgba(20, 20, 40, 0.4);
+            --border-color: rgba(148, 0, 211, 0.3);
+            --font-title: 'Orbitron', sans-serif;
+            --font-body: 'Rajdhani', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            background-image: 
+                linear-gradient(rgba(10, 10, 26, 0.95), rgba(10, 10, 26, 0.95)),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            overflow-x: hidden;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 1.5rem;
+            left: 1.5rem;
+            background: transparent;
+            color: var(--secondary-glow);
+            border: 2px solid var(--secondary-glow);
+            font-family: var(--font-title);
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--secondary-glow), inset 0 0 5px var(--secondary-glow);
+            z-index: 200;
+        }
+
+        .back-btn:hover {
+            background: var(--secondary-glow);
+            color: #0a0a1a;
+            box-shadow: 0 0 20px var(--secondary-glow), 0 0 40px var(--secondary-glow);
+            transform: scale(1.05);
+        }
+
+        header {
+            padding: 2rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .main-title {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 
+                0 0 5px var(--primary-glow),
+                0 0 10px var(--primary-glow),
+                0 0 20px var(--primary-glow);
+        }
+
+        main { padding: 120px 5% 2rem; }
+        section { margin-bottom: 5rem; }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .section-title span {
+            color: var(--secondary-glow);
+            text-shadow: 0 0 10px var(--secondary-glow);
+            margin-right: 1rem;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(148, 0, 211, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 0 35px var(--primary-glow);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .card h3 {
+            font-family: var(--font-title);
+            color: #fff;
+            margin-bottom: 0.75rem;
+            font-size: 1.4rem;
+            text-shadow: 0 0 5px var(--secondary-glow);
+        }
+
+        .card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-body);
+            color: rgba(224, 224, 224, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 1rem; }
+            .main-title { margin-bottom: 1rem; }
+            .section-title { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+   <a href="index.html" class="back-btn">⟵ Regresar</a>
+    <header>
+        <h1 class="main-title">Proyecto SENA_ Anatomía de un Computador</h1>
+    </header>
+
+    <main>
+
+        <!-- 01. COMPONENTES BÁSICOS -->
+        <section id="componentes-basicos">
+            <h2 class="section-title"><span>01</span>Componentes Básicos del Computador</h2>
+            <div class="cards-container">
+                <div class="card"><img src="image.png"><h3>Procesador (CPU)</h3><p>Es el cerebro del computador. Ejecuta instrucciones y coordina todas las operaciones del sistema.</p></div>
+                <div class="card"><img src="image copy.png"><h3>Memoria RAM</h3><p>Guarda datos temporales en uso para que el procesador trabaje más rápido.</p></div>
+                <div class="card"><img src="image copy 2.png"><h3>Tarjeta Gráfica (GPU)</h3><p>Procesa imágenes y videos, mejorando el rendimiento visual del equipo.</p></div>
+                <div class="card"><img src="image copy 3.png"><h3>Placa Base (Motherboard)</h3><p>Conecta todos los componentes permitiendo su comunicación.</p></div>
+                <div class="card"><img src="image copy 4.png"><h3>Fuente de Poder</h3><p>Convierte la corriente eléctrica en energía útil para todos los componentes.</p></div>
+                <div class="card"><img src="image copy 5.png"><h3>Disco Duro / SSD</h3><p>Guarda el sistema operativo, programas y archivos de usuario.</p></div>
+                <div class="card"><img src="image copy 6.png"><h3>Sistema de Refrigeración</h3><p>Evita el sobrecalentamiento de los componentes internos.</p></div>
+                <div class="card"><img src="image copy 7.png"><h3>Gabinete (Case)</h3><p>Protege y organiza los componentes internos del computador.</p></div>
+            </div>
+        </section>
+
+        <!-- 02. DISPOSITIVOS DE ENTRADA, SALIDA Y ALMACENAMIENTO -->
+        <section id="dispositivos">
+            <h2 class="section-title"><span>02</span>Dispositivos de Entrada, Salida y Almacenamiento</h2>
+
+            <!-- ENTRADA -->
+            <h3 class="section-title" style="font-size:1.8rem; text-align:left;">🔹 Dispositivos de Entrada</h3>
+            <div class="cards-container">
+                <div class="card"><img src="image copy 8.png"><h3>Teclado</h3><p>Permite escribir texto y comandos.</p></div>
+                <div class="card"><img src="image copy 9.png"><h3>Ratón (Mouse)</h3><p>Controla el puntero en la pantalla.</p></div>
+                <div class="card"><img src="image copy 10.png"><h3>Micrófono</h3><p>Captura sonido o voz.</p></div>
+                <div class="card"><img src="image copy 11.png"><h3>Escáner</h3><p>Digitaliza documentos o imágenes.</p></div>
+                <div class="card"><img src="image copy 12.png"><h3>Cámara Web</h3><p>Captura imágenes o video en tiempo real.</p></div>
+            </div>
+
+            <!-- SALIDA -->
+            <h3 class="section-title" style="font-size:1.8rem; text-align:left; margin-top:4rem;">🔹 Dispositivos de Salida</h3>
+            <div class="cards-container">
+                <div class="card"><img src="image copy 13.png"><h3>Monitor</h3><p>Muestra información visual procesada.</p></div>
+                <div class="card"><img src="image copy 14.png"><h3>Impresora</h3><p>Obtiene documentos físicos en papel.</p></div>
+                <div class="card"><img src="image copy 15.png"><h3>Altavoces</h3><p>Reproducen sonidos y música.</p></div>
+                <div class="card"><img src="image copy 16.png"><h3>Auriculares</h3><p>Permiten escuchar audio de manera personal.</p></div>
+                <div class="card"><img src="image copy 17.png"><h3>Proyector</h3><p>Muestra la imagen del computador en gran tamaño.</p></div>
+            </div>
+
+            <!-- ALMACENAMIENTO -->
+            <h3 class="section-title" style="font-size:1.8rem; text-align:left; margin-top:4rem;">🔹 Dispositivos de Almacenamiento</h3>
+            <div class="cards-container">
+                <div class="card"><img src="image copy 18.png"><h3>Disco Duro (HDD)</h3><p>Guarda información de forma permanente.</p></div>
+                <div class="card"><img src="image copy 22.png"><h3>Unidad SSD</h3><p>Más rápida que un disco duro tradicional.</p></div>
+                <div class="card"><img src="image copy.png"><h3>Memoria RAM</h3><p>Almacena datos temporales en uso.</p></div>
+                <div class="card"><img src="image copy 20.png"><h3>Memoria USB</h3><p>Transporta y guarda archivos fácilmente.</p></div>
+                <div class="card"><img src="image copy 21.png"><h3>Nube</h3><p>Almacenamiento en servidores en línea accesibles desde cualquier lugar.</p></div>
+            </div>
+        </section>
+    </main>
+
+<footer>
+    <p>© 2025 | Proyecto Educativo SENA</p>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const title = document.querySelector('.main-title');
+        const text = title.textContent;
+        title.textContent = '';
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                title.textContent += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 80);
+            }
+        }
+        typeWriter();
+
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => observer.observe(card));
+    });
+</script>
+</body>
+</html>

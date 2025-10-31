@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>juegos  | TecnoTips</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+    :root {
+      --black: #000;
+      --dark: #0a0a0a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Share Tech Mono', monospace;
+    }
+
+    body {
+      background: var(--black);
+      color: #ffffff;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, #020202 30%, #000);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px #00ff88, 0 0 25px #00ff88;
+      margin-bottom: 40px;
+      animation: flicker 3s infinite;
+      z-index: 1;
+    }
+
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        opacity: 1;
+      }
+      20%, 24%, 55% {
+        opacity: 0.8;
+      }
+    }
+
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 90%;
+      max-width: 400px;
+      z-index: 1;
+    }
+
+    .link-btn {
+      background: rgba(0, 0, 0, 0.6);
+      color: #00ff88;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      font-weight: bold;
+    }
+
+    /* Colores personalizados */
+    .btn1 { --color: #00ff88; }
+    .btn2 { --color: #00ffff; }
+    .btn3 { --color: #ff00ff; }
+    .btn4 { --color: #ffae00; }
+    .btn5 { --color: #ff4444; }
+
+    .link-btn {
+      border-color: var(--color);
+      color: var(--color);
+      box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+    }
+
+    .link-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--color);
+      opacity: 0.1;
+      transform: skewX(-20deg);
+      transition: all 0.4s ease;
+    }
+
+    .link-btn:hover {
+      color: #000;
+      background: var(--color);
+      box-shadow: 0 0 15px var(--color), 0 0 30px var(--color);
+      transform: scale(1.08);
+    }
+
+    .link-btn:hover::before {
+      left: 100%;
+      opacity: 0.25;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #00ff88;
+      opacity: 0.6;
+      z-index: 1;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: transparent;
+      border: 2px solid #00ff88;
+      color: #00ff88;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      z-index: 1;
+    }
+
+    .back-btn:hover {
+      background: #00ff88;
+      color: #000;
+      box-shadow: 0 0 15px #00ff88, 0 0 30px #00ff88;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="matrix"></canvas>
+
+  <button class="back-btn" onclick="goHome()">⮜ TecnoTips</button>
+
+  <h1>SkillTest:Tecnotips</h1>
+
+  <div class="links-container">
+    <button class="link-btn btn1" id="btn1">Topologías de Red</button>
+    <button class="link-btn btn2" id="btn2">Tips para tu computadora</button>
+    <button class="link-btn btn3" id="btn3">Partes de tu compu</button>. 
+    <button class="link-btn btn4" id="btn4">Componentes y sus funciones</button>
+    <button class="link-btn btn5" id="btn5">Mantenimiento Básico</button>
+  </div>
+
+  <footer>© 2025 | proyecto educativo sena</footer>
+<script>
+    // === Configura tus links ===
+    const links = {
+      btn1: "https://www.educaplay.com/learning-resources/26139071-topologias_de_red.html",
+      btn2: "https://www.educaplay.com/learning-resources/25985114-tips_para_tu_computadora.html",
+      btn3: "https://www.educaplay.com/learning-resources/26139782-partes_de_un_computador_empareja_sus_funciones.html",
+      btn4: "https://www.educaplay.com/learning-resources/26139670-componentes_y_sus_funciones.html",
+      btn5: "https://es.educaplay.com/recursos-educativos/25984929-mantenimiento_basico_de_computadores_ordena_las_tareas.html",
+    };
+
+    Object.keys(links).forEach(id => {
+      const btn = document.getElementById(id);
+      btn.addEventListener("click", () => {
+        window.open(links[id], "_blank");
+      });
+    });
+
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+    // === Efecto Matrix ===
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters = "アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const fontSize = 14;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#00ff88";
+      ctx.font = fontSize + "px monospace";
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 40);
+
+    // === Animación hacker para los botones ===
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+    document.querySelectorAll(".link-btn").forEach(btn => {
+      btn.addEventListener("mouseover", () => {
+        let original = btn.textContent;
+        let iterations = 0;
+        const interval = setInterval(() => {
+          btn.textContent = btn.textContent
+            .split("")
+            .map((char, i) => (i < iterations ? original[i] : chars[Math.floor(Math.random() * chars.length)]))
+            .join("");
+          if (iterations >= original.length) clearInterval(interval);
+          iterations += 1 / 2;
+        }, 30);
+      });
+    });
+  </script>
+</body>
+</html>

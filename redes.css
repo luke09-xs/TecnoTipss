@@ -1,0 +1,259 @@
+:root {
+    --bg-color: #12121c;
+    --card-color: #1a1a2e;
+    --primary-accent: #00e5ff;
+    --secondary-accent: #e040fb;
+    --text-color: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --font-primary: 'Poppins', sans-serif;
+    --font-code: 'Source Code Pro', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* --- Cabecera y Título Animado --- */
+header {
+    text-align: center;
+    padding: 5rem 1rem 3rem; /* Padding ajustado */
+    background: linear-gradient(180deg, rgba(26, 26, 46, 0.9), rgba(18, 18, 28, 0.9)), url(https://www.transparenttextures.com/patterns/cubes.png);
+    position: relative; /* Posición relativa para el logo */
+}
+
+/* --- Estilos para el Logo TECNOTIPS (NUEVO) --- */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-accent);
+    text-shadow: 0 0 8px var(--primary-accent), 0 0 16px rgba(0, 229, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+.animated-gradient {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent), var(--primary-accent));
+    background-size: 200% auto;
+    color: #fff;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 5s ease-in-out infinite;
+    margin-top: 2rem; /* Margen añadido */
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+#typing-subtitle {
+    font-family: var(--font-code);
+    color: var(--primary-accent);
+    font-size: 1.2rem;
+    margin-top: 1rem;
+    min-height: 25px;
+}
+
+/* --- Barra de Navegación --- */
+#navbar {
+    background-color: var(--card-color);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid var(--primary-accent);
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.1);
+}
+
+#navbar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+#navbar a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 1rem 1.2rem;
+    display: block;
+    font-weight: 700;
+    position: relative;
+    transition: color 0.3s;
+}
+
+#navbar a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+    transition: width 0.3s ease-out;
+}
+
+#navbar a:hover {
+    color: white;
+}
+#navbar a:hover::after {
+    width: 80%;
+}
+
+/* --- Secciones y Animación de Scroll --- */
+section {
+    background-color: var(--card-color);
+    margin-bottom: 25px;
+    padding: 30px;
+    border-radius: 10px;
+    border-left: 4px solid var(--secondary-accent);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    scroll-margin-top: 80px;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+section h2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--primary-accent);
+}
+
+section h2 .icon {
+    font-size: 2rem;
+    transition: transform 0.3s;
+}
+
+section:hover h2 .icon {
+    transform: rotate(10deg) scale(1.1);
+}
+
+/* --- Contenido --- */
+dt {
+    font-family: var(--font-code);
+    font-weight: 700;
+    color: var(--primary-accent);
+    margin-top: 15px;
+    font-size: 1.1rem;
+    text-shadow: 0 0 5px rgba(0, 229, 255, 0.5);
+}
+
+dd {
+    margin-left: 20px;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+/* --- Dato Curioso --- */
+.fun-fact {
+    background-color: rgba(0, 229, 255, 0.05);
+    border-left: 3px solid var(--primary-accent);
+    padding: 15px;
+    margin-top: 25px;
+    border-radius: 5px;
+}
+.fun-fact p {
+    margin: 0;
+    color: var(--primary-accent);
+}
+.fun-fact strong {
+    color: white;
+}
+
+/* --- Botón "Volver Arriba" --- */
+#backToTopBtn {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    border: 2px solid var(--primary-accent);
+    background-color: var(--card-color);
+    color: var(--primary-accent);
+    cursor: pointer;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: all 0.3s;
+    box-shadow: 0 0 15px var(--primary-accent);
+}
+
+#backToTopBtn:hover {
+    background-color: var(--primary-accent);
+    color: var(--bg-color);
+    transform: scale(1.1) rotate(360deg);
+}
+
+/* --- Pie de Página --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    font-family: var(--font-code);
+    color: var(--text-muted);
+    border-top: 1px solid #333;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 768px) {
+    /* Estilos responsivos para el logo (NUEVO) */
+    .logo {
+        position: static;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 2rem;
+    }
+    
+    .animated-gradient {
+        font-size: 2rem;
+        margin-top: 1rem; /* Margen ajustado */
+    }
+
+    #navbar {
+        position: static;
+    }
+    #navbar ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    section {
+        scroll-margin-top: 20px;
+    }
+}
